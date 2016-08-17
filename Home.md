@@ -2,6 +2,7 @@
 
 Quick guide on getting started with Simple ECS
 
+To Install simply Drop the SimpleECS folder
 
 
 ```C#
