@@ -2,16 +2,9 @@
 
 Quick guide on getting started with Simple ECS
 
-To Install simply Drop the SimpleECS folder
-
-
+To Install simply Add all SimpleECS files to a folder somewhere in your Unity Assets file.
+To use simple ECS simply add
 ```C#
-public class SomeClass
-{
-    public SomeClass(){}
-    public float myFloat;
-    public float myString;
-}
-
-
+using ECS
 ```
+to your scripts.
