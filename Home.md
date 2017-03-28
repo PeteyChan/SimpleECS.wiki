@@ -11,3 +11,5 @@ To Install simply download Simple ECS files to a folder somewhere in your Unity 
 Open your Script Templates file - In windows this is located at 
 ...\Program Files\Unity\Editor\Data\Resources\ScriptTemplates
 and drop the two template files label 51-EntityComponent and 52-EntitySystem
+
+Next Restart or Open your Unity project and go to Edit/ProjectSettings/Script Execution Order and Set EntityManager to -200 and Entity to -100;
