@@ -7,8 +7,7 @@ Simple ECS is a simple and lightweight Entity Component System framework made to
 ### Quick Start Guide
 
 To Install simply download Simple ECS files to a folder somewhere in your Unity Assets file.
-To use add
-```C#
-using ECS;
-```
-to your scripts.
+
+Open your Script Templates file - In windows this is located at 
+...\Program Files\Unity\Editor\Data\Resources\ScriptTemplates
+and drop the two template files label 51-EntityComponent and 52-EntitySystem
