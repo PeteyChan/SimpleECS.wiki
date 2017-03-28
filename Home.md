@@ -15,4 +15,4 @@ Open your Script Templates file - In windows this is located at
 * 51-EntityComponent-NewEntityComponent.cs
 * 52-EntitySystem-NewEntitySystem.cs
 
-Next Restart or Open your Unity project and go to Edit/ProjectSettings/Script Execution Order and Set EntityManager to -200 and Entity to -100;
+Next Restart or Open your Unity project and go to Edit/ProjectSettings/Script Execution Order and Set EntityManager to -200 and Entity to -100.
