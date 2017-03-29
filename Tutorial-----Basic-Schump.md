@@ -12,7 +12,7 @@ Most important thing is to make sure the Entity Manager starts first, followed b
 
 Next Create a gameobject, add the EntityManager to it and rename it to EntityManager.
 
-Next we'll create the player. Create an Empty gameobject , rename it player and add an Entity Component to it. Add some Unity primitives or add your own mesh to make a player character. I like to add the mesh to it's own gameobject and call it "view" for organisation. Set your camera to Orthographic and make sure your when your player character is placed on the origin, he is actually at the origin. When your done you should have something like this. 
+Next we'll create the player. Create an Empty gameobject , rename it player and add an Entity Component to it. Add some Unity primitives or add your own mesh to make a player character. I like to add the mesh to it's own gameobject and call it "view" for organisation's sake. Set your camera to Orthographic and make sure when your player character is placed on the origin, he is actually at the origin. When your done you should have something like this. 
 
 ![untitled-1](https://cloud.githubusercontent.com/assets/21060636/24446573/51e00e7a-14b1-11e7-9e70-37b009d632e1.png)
 
