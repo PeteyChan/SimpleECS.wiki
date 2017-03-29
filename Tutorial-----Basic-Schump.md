@@ -99,8 +99,11 @@ public class BulletComponent : EntityComponent<BulletComponent>
 	public float timeAlive = 0;
 }
 ```
+Now Turn it into a prefab and remove it from the scene. 
 
-Now Turn it into a prefab and remove it from the scene. Next lets write 2 more systems as well as modify the player component. A Player Shoot System and a Bullet move System.
+![tut3](https://cloud.githubusercontent.com/assets/21060636/24450671/138ab2c0-14bf-11e7-8041-bac18fc29829.png)
+
+Next lets write 2 more systems as well as modify the player component. A Player Shoot System and a Bullet move System.
 
 ```C#
 public class PlayerComponent : EntityComponent<PlayerComponent>
