@@ -4,7 +4,9 @@ A very basic tutorial on how to implement basic Schump mechanics using Simple EC
 
 ## Scene Setup
 
-Add the ECS folder to your scene and check the Script Execution Order Settings.
+Add the ECS folder to your scene and check the Script Execution Order Settings found in 
+
+Edit/ProjectSettings/Script Execution Order.
 
 ![scee](https://cloud.githubusercontent.com/assets/21060636/24445934/132bee08-14af-11e7-859b-50b431b9e0f3.jpg)
 
