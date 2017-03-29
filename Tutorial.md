@@ -39,7 +39,7 @@ public class RigidbodyComponent : EntityComponent<RigidbodyComponent>
 {
 	public Rigidbody Rigidbody;
 
-	public Vector3 velocity
+	public Vector3 velocity 
 	{
 		get
 		{
@@ -52,3 +52,36 @@ public class RigidbodyComponent : EntityComponent<RigidbodyComponent>
 	}
 }
 ```
+
+Next we'll make 2 systems. A PlayerInputSystem and a MoveRigidbodyViaInputSystem
+
+```C#
+public class PlayerInputSystem : EntitySystem<PlayerComponent, InputComponent>, IUpdate
+{
+        // Variables at the system level are effectively global variables
+	public float MoveSpeed = 8f;
+
+	public string HorizontalInput = "Horizontal";
+	public string VerticalInput = "Vertical";
+	public string ShootInput = "Fire1";
+
+        // Updates all entities with a player and input component
+	public override void UpdateSystem (PlayerComponent player, InputComponent input)
+	{
+		input.xAxis = MoveSpeed * Input.GetAxis(HorizontalInput);
+		input.yAxis = MoveSpeed * Input.GetAxis(VerticalInput);
+		input.shoot = Input.GetButton(ShootInput);
+	}
+}
+```
+```C#
+// remember to add the IFixedUpdate interface to mark the system or the override won't work
+public class MoveRigidbodyViaInputSystem : EntitySystem<InputComponent, RigidbodyComponent>, IFixedUpdate
+{
+	public override void FixedUpdateSystem (InputComponent input, RigidbodyComponent rigidbody)
+	{
+		rigidbody.velocity = new Vector3(input.xAxis , input.yAxis, 0);
+	}
+}
+```
+Create a new Gameobject and call it Systems. Add the two systems to it and add the 3 components you made earlier to the player. Add a rigidbody to the player, disable gravity and assign the rigidbody to the rigidbody component. Push play and you should now be able to fly around.
