@@ -124,8 +124,8 @@ Next lets write 2 more systems as well as modify the player component. A Player 
 public class PlayerComponent : EntityComponent<PlayerComponent>
 {
 	public float reloadTime = .5f; // how long between shots
-	[HideInInspector]
-	public float lastShotTime; = // time stamp of last shot
+	[HideInInspector]  // hide varaibles that shouldn't be tweaked from the inspector
+	public float lastShotTime; // time stamp of last shot
 }
 ```
 
