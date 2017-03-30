@@ -1,10 +1,21 @@
-# Basic Schump
+# **Basic Schump**
 
 A very basic tutorial on how to implement basic Schump mechanics using Simple ECS. This tutorial assumes basic Unity knowledge.
 
+## Script Templates
+
+Before you open unity, add the script templates the folder below.
+
+![templates](https://cloud.githubusercontent.com/assets/21060636/24497000/5558ccf0-157d-11e7-8051-77c22e7ff0a9.png)
+
+This will make adding Entity Components and Systems simple as next time you open Unity you can create them by right clicking the project panel as shown below.
+
+![screen](https://cloud.githubusercontent.com/assets/21060636/24497026/6398b938-157d-11e7-82ee-53f5202eb842.png)
+
+
 ## Scene Setup
 
-Add the ECS folder to your scene and check the Script Execution Order Settings found in 
+Add the ECS folder to your project and check the Script Execution Order Settings found in 
 
 Edit/ProjectSettings/Script Execution Order.
 
