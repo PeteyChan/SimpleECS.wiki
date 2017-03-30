@@ -74,6 +74,8 @@ public class PlayerInputSystem : EntitySystem<PlayerComponent, InputComponent>, 
         // Variables at the system level are effectively global variables
 	public float MoveSpeed = 8f;
 
+        // Alternatively you can place these in your player component so different players
+        // have different controls
 	public string HorizontalInput = "Horizontal";
 	public string VerticalInput = "Vertical";
 	public string ShootInput = "Fire1";
