@@ -4,7 +4,7 @@ A very basic tutorial on how to implement basic Schump mechanics using Simple EC
 
 ## Script Templates
 
-Before you open unity, if you haven't already done so add the script templates the folder below.
+Before you open unity, if you haven't already done so add the Simple ECS script templates to the folder below.
 
 ![templates](https://cloud.githubusercontent.com/assets/21060636/24497000/5558ccf0-157d-11e7-8051-77c22e7ff0a9.png)
 
