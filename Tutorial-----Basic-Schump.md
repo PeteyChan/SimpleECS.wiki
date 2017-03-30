@@ -14,7 +14,7 @@ Most important thing is to make sure the Entity Manager starts first, followed b
 
 Next Create a gameobject, add the EntityManager to it and rename it to EntityManager.
 
-Next we'll create the player. Create an Empty gameobject , rename it player and add an Entity Component to it. Add some Unity primitives or add your own mesh to make a player character. I like to add the mesh to it's own gameobject and call it "view" for organisation's sake. Set your camera to Orthographic and make sure when your player character is placed on the origin, he is actually at the origin. When your done you should have something like this. 
+Next we'll create the player. Create an Empty gameobject , rename it player and add an Entity to it. Add some Unity primitives or add your own mesh to make a player character. I like to add the mesh to it's own gameobject and call it "view" for organisation's sake. Set your camera to Orthographic and make sure when your player character is placed on the origin, he is actually at the origin. When your done you should have something like this. 
 
 ![untitled-1](https://cloud.githubusercontent.com/assets/21060636/24446573/51e00e7a-14b1-11e7-9e70-37b009d632e1.png)
 
@@ -86,9 +86,9 @@ public class MoveRigidbodyViaInputSystem : EntitySystem<InputComponent, Rigidbod
 	}
 }
 ```
-Create a new Gameobject and call it Systems. Add the two systems to it and add the 3 components you made earlier to the player. Add a rigidbody to the player, disable gravity and assign the rigidbody to the rigidbody component. Push play and you should now be able to fly around.
+Create a new Gameobject and call it Systems. Add the two systems to it and add the 3 components you made earlier to the player. Add a rigidbody to the player, disable gravity and assign the rigidbody to the rigidbody component. Push play and you should now be able to fly around. Make sure to lock the rotation on the rigidbody so that your player doesn't spin all over the place if you fly into something.
 
-![tut2](https://cloud.githubusercontent.com/assets/21060636/24450236/7e172c06-14bd-11e7-8711-e25eed42c697.png)
+![tut2](https://cloud.githubusercontent.com/assets/21060636/24488263/037b2eb0-1559-11e7-84f5-94a90b03b3d0.png)
 
 ## Shooting
 
@@ -153,4 +153,100 @@ public class MoveBulletSystem : EntitySystem<BulletComponent, RigidbodyComponent
 
 Add your 2 new systems to the scene and assign your bullet prefab. When you push play you should now be able to shoot.
 
-//TODO Collisions and Entity Events
+## Damaging an Enemy
+
+First we'll create our Enemy, Create a new Empty Gameobject and Rename it enemy. Add a Cube and scale it along the X axis a bit. Next we'll add 2 new components, an Enemy Component to tag it as an enemy and a Spin Component.
+The idea is when we damage the enemy, it spins.
+
+```C#
+public class EnemyComponent : EntityComponent<EnemyComponent>
+{
+	
+}
+```
+```C#
+public class SpinComponent : EntityComponent<SpinComponent>
+{
+	public float spinSpeed = 5f;
+	public float timeSpinning = 0;
+	public float maxSpinTime = 1f;
+}
+```
+Add the 2 components to the Enemy object along with a rigidbody. If you don't want to be able to push it around mark it as Kinematic, then disable the Spin Component. In the end you should have something like this.
+
+![tut4](https://cloud.githubusercontent.com/assets/21060636/24488542/cfc9e550-155a-11e7-9748-7bb89ba3abc2.png)
+
+Next lets work on the next 2 systems, an Enemy Damage System and a Spin System. 
+
+```C#
+
+// Create an Event, it can be any struct or class however I recommend using a stuct as they are passed 
+// by value and thus cannot be changed by other systems during callbacks
+public struct BulletCollisionEvent{}
+
+public class EnemyDamageSystem : EntitySystem // Since we are not using Update no need to include the interface
+{
+        // Create your Callback matching this signature
+	void OnBulletCollisionEvent(Entity sender, Entity reciever, BulletCollisionEvent args)
+	{
+		if (reciever.Has<EnemyComponent>())  // checks for an enemy component and enbales 
+                                                     // the spin component if found
+		{
+			var spin = reciever.GetOrAdd<SpinComponent>(); // get or add guarantees component
+			spin.timeSpinning = 0;
+			spin.enabled = true;
+		}
+	}
+
+	public override void InitializeSystem () // remember to add the callback to the event listener
+	{
+		AddEvent<BulletCollisionEvent>(OnBulletCollisionEvent);
+	}
+}
+
+```
+
+```C#
+// spins the gameobject this component is attached to when enabled 
+// and turns itself off after a short time
+public class SpinSystem : EntitySystem<SpinComponent>, IUpdate
+{
+	public override void UpdateSystem (SpinComponent spin)
+	{
+		spin.timeSpinning += Time.deltaTime;
+
+		spin.transform.eulerAngles += new Vector3(0,0, spin.spinSpeed);
+
+		if (spin.maxSpinTime < spin.timeSpinning)
+		{
+			spin.enabled = false;
+		}
+	}
+}
+```
+Add the 2 systems to the scene, now last but not least lets modify the bullet to fire the event when it contacts the enemy. 
+
+First go to the sphere collider on the bullet and change the "Is Trigger" property to true. Next let's modify the bullet component to send the event when it enters another object.
+
+```C#
+public class BulletComponent : EntityComponent<BulletComponent>
+{
+	public float timeAlive = 0;
+
+	void OnTriggerEnter(Collider col)
+	{
+		var e = col.gameObject.GetComponentInParent<Entity>();
+                if (e) e.SendEvent<BulletCollisionEvent>(entity, new BulletCollisionEvent());
+	}
+}
+```
+And that's it, when you push play you should be able to fly around and shoot the enemy.
+
+## Summary
+
+With that you should have all you need to know to get started with Simple ECS.
+This tutorial covered:
+* Creating Components and Systems
+* Using Update and Fixed Update
+* Instantiating Prefabs
+* Calling and Receiving Events
