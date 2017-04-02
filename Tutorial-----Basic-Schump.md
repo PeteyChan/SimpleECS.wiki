@@ -69,7 +69,7 @@ public class RigidbodyComponent : EntityComponent<RigidbodyComponent>
 Next we'll make 2 systems. A PlayerInputSystem and a MoveRigidbodyViaInputSystem
 
 ```C#
-public class PlayerInputSystem : EntitySystem<PlayerComponent, InputComponent>, IUpdate
+public class PlayerInputSystem : EntitySystem<PlayerComponent, InputComponent>
 {
         // Variables at the system level are effectively global variables
 	public float MoveSpeed = 8f;
@@ -79,6 +79,11 @@ public class PlayerInputSystem : EntitySystem<PlayerComponent, InputComponent>, 
 	public string HorizontalInput = "Horizontal";
 	public string VerticalInput = "Vertical";
 	public string ShootInput = "Fire1";
+
+	public override void InitializeSystem ()
+	{
+		isUpdateSystem = true;
+	}
 
         // Updates all entities with a player and input component
 	public override void UpdateSystem (PlayerComponent player, InputComponent input)
@@ -91,8 +96,13 @@ public class PlayerInputSystem : EntitySystem<PlayerComponent, InputComponent>, 
 ```
 ```C#
 // remember to add the IFixedUpdate interface to mark the system or the override won't work
-public class MoveRigidbodyViaInputSystem : EntitySystem<InputComponent, RigidbodyComponent>, IFixedUpdate
+public class MoveRigidbodyViaInputSystem : EntitySystem<InputComponent, RigidbodyComponent>
 {
+	public override void InitializeSystem ()
+	{
+		isFixedUpdateSystem = true;
+	}
+
 	public override void FixedUpdateSystem (InputComponent input, RigidbodyComponent rigidbody)
 	{
 		rigidbody.velocity = new Vector3(input.xAxis , input.yAxis, 0);
@@ -130,9 +140,14 @@ public class PlayerComponent : EntityComponent<PlayerComponent>
 ```
 
 ```C#
-public class PlayerShootSystem : EntitySystem<PlayerComponent, InputComponent>, IUpdate
+public class PlayerShootSystem : EntitySystem<PlayerComponent, InputComponent>
 {
 	public GameObject Bullet; // assign your prefab to this
+
+	public override void InitializeSystem ()
+	{
+		isUpdateSystem = true;
+	}
 
 	public override void UpdateSystem (PlayerComponent player, InputComponent input)
 	{
@@ -147,10 +162,15 @@ public class PlayerShootSystem : EntitySystem<PlayerComponent, InputComponent>, 
 }
 ```
 ```C#
-public class MoveBulletSystem : EntitySystem<BulletComponent, RigidbodyComponent>, IFixedUpdate
+public class MoveBulletSystem : EntitySystem<BulletComponent, RigidbodyComponent>
 {
 	public float bulletSpeed = 20f; 
 	public float bulletLife = 1f;
+
+	public override void InitializeSystem ()
+	{
+		isFixedUpdateSystem = true;
+	}
 
 	public override void FixedUpdateSystem (BulletComponent bullet, RigidbodyComponent rigidbody)
 	{
@@ -224,6 +244,11 @@ public class EnemyDamageSystem : EntitySystem // Since we are not using Update n
 // and turns itself off after a short time
 public class SpinSystem : EntitySystem<SpinComponent>, IUpdate
 {
+	public override void InitializeSystem ()
+	{
+		isUpdateSystem = true;
+	}
+
 	public override void UpdateSystem (SpinComponent spin)
 	{
 		spin.timeSpinning += Time.deltaTime;
