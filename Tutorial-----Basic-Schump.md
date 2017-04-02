@@ -242,7 +242,7 @@ public class EnemyDamageSystem : EntitySystem // Since we are not using Update n
 ```C#
 // spins the gameobject this component is attached to when enabled 
 // and turns itself off after a short time
-public class SpinSystem : EntitySystem<SpinComponent>, IUpdate
+public class SpinSystem : EntitySystem<SpinComponent>
 {
 	public override void InitializeSystem ()
 	{
