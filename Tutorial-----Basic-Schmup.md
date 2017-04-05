@@ -1,6 +1,6 @@
 # **Basic Schump**
 
-A very basic tutorial on how to implement basic Schump mechanics using Simple ECS. This tutorial assumes basic Unity knowledge.
+A very basic tutorial on how to implement basic Schmup mechanics using Simple ECS. This tutorial assumes basic Unity knowledge.
 
 ## Script Templates
 
