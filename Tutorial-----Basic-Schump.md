@@ -201,12 +201,12 @@ public struct BulletCollisionEvent{}
 public class EnemyDamageSystem : EntitySystem 
 {
         // Create your Callback matching this signature
-	void OnBulletCollisionEvent(Entity sender, Entity reciever, BulletCollisionEvent args)
+	void OnBulletCollisionEvent(Entity entity, BulletCollisionEvent args)
 	{
-		if (reciever.Has<EnemyComponent>())  // checks for an enemy component and enbales 
+		if (entity.Has<EnemyComponent>())  // checks for an enemy component and enbales 
                                                      // the spin component if found
 		{
-			var spin = reciever.GetOrAdd<SpinComponent>(); // get or add guarantees component
+			var spin = entity.GetOrAdd<SpinComponent>(); // get or add guarantees component
 			spin.timeSpinning = 0;
 			spin.enabled = true;
 		}
@@ -250,7 +250,7 @@ public class BulletComponent : EntityComponent<BulletComponent>
 	void OnTriggerEnter(Collider col)
 	{
 		var e = col.gameObject.GetComponentInParent<Entity>();
-                if (e) e.SendEvent<BulletCollisionEvent>(entity, new BulletCollisionEvent());
+                if (e) e.SendEvent<BulletCollisionEvent>(new BulletCollisionEvent());
 	}
 }
 ```
