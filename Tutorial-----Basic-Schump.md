@@ -214,7 +214,7 @@ public class EnemyDamageSystem : EntitySystem
 
 	public override void InitializeSystem () // remember to add the callback to the event listener
 	{
-		AddEvent<BulletCollisionEvent>(OnBulletCollisionEvent);
+		AddEntityEvent<BulletCollisionEvent>(OnBulletCollisionEvent);
 	}
 }
 
@@ -249,8 +249,8 @@ public class BulletComponent : EntityComponent<BulletComponent>
 
 	void OnTriggerEnter(Collider col)
 	{
-		var e = col.gameObject.GetComponentInParent<Entity>();
-                if (e) e.SendEvent<BulletCollisionEvent>(new BulletCollisionEvent());
+		var e = col.GetEntity();
+                if (e) e.SendEvent(new BulletCollisionEvent());
 	}
 }
 ```
