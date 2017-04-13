@@ -271,10 +271,11 @@ public class BulletComponent : EntityComponent<BulletComponent>
 {
 	public float timeAlive = 0;
 
-	void OnTriggerEnter(Collider col)  // Use Unity's inbuilt OnTriggerEnter function
+	void OnTriggerEnter(Collider col)  // Use Unity's inbuilt OnTriggerEnter function to fire event
 	{
-		var e = col.GetEntity();
-                if (e) e.SendEvent(new BulletCollisionEvent()); // invokes event
+		var e = col.GetEntity();  // collider extension method to get entity
+                if (e) e.SendEvent(new BulletCollisionEvent()); 
+                                 // Fires the OnBulletCollisionEvent function in the Enemy Damage System
 	}
 }
 ```
